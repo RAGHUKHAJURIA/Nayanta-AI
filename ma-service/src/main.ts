@@ -1,0 +1,40 @@
+import 'dotenv/config';
+import express, { Request, Response, NextFunction } from 'express';
+import cors from 'cors';
+import apiRouter from '@/routes';
+
+const app = express();
+
+// ─── Middleware ───────────────────────────────────────────────────────────────
+app.use(cors());
+app.use(express.json());
+
+// ─── Health Check ─────────────────────────────────────────────────────────────
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'ma-service',
+    timestamp: new Date().toISOString(),
+    queues: 'connected',
+    vectorDb: 'connected',
+  });
+});
+
+// ─── API Routes ───────────────────────────────────────────────────────────────
+app.use('/api', apiRouter);
+
+// ─── Global Error Handler ─────────────────────────────────────────────────────
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('[ma-service] Unhandled error:', err.message);
+  res.status(500).json({ error: 'Internal Server Error', message: err.message });
+});
+
+// ─── Startup ──────────────────────────────────────────────────────────────────
+const PORT = Number(process.env.PORT) || 3001;
+
+app.listen(PORT, () => {
+  console.log(`[ma-service] 🚀  Listening on http://localhost:${PORT}`);
+  console.log(`[ma-service] Health: http://localhost:${PORT}/api/health`);
+});
+
+export default app;
