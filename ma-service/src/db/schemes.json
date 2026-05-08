@@ -1,0 +1,85 @@
+[
+  {
+    "id": "NSP",
+    "name": "National Scholarship Portal",
+    "ministry": "Education",
+    "cohort": "Student",
+    "eligibilityCriteria": {
+      "minAge": 18,
+      "maxAge": 25,
+      "maxIncome": 250000,
+      "requiredRegistrations": ["college_enrolled"]
+    },
+    "documentChecklist": [
+      "Aadhaar",
+      "Income Certificate",
+      "Admission Letter",
+      "Bank Passbook",
+      "Caste Certificate"
+    ],
+    "rubric": "Evaluate whether the applicant is genuinely enrolled in a recognised college by assessing institutional accreditation and enrollment proof. For borderline income cases consider seasonal or agricultural income that may inflate reported figures. Prioritise applicants from economically weaker sections who lack access to alternative scholarship funding.",
+    "conflictFlags": ["PMSS"]
+  },
+  {
+    "id": "PMSS",
+    "name": "Prime Minister Scholarship Scheme",
+    "ministry": "Defence",
+    "cohort": "Student",
+    "eligibilityCriteria": {
+      "minAge": 18,
+      "maxAge": 25,
+      "maxIncome": 600000,
+      "requiredRegistrations": ["esm_certificate"]
+    },
+    "documentChecklist": [
+      "Aadhaar",
+      "ESM Certificate",
+      "Admission Letter",
+      "Bank Passbook"
+    ],
+    "rubric": "Verify the authenticity of the Ex-Serviceman relationship by cross-referencing the ESM certificate with the ward's details. For borderline income cases account for pension income which may be the family's primary source and can appear disproportionately high. Consider academic performance as a secondary factor when income is close to the ceiling.",
+    "conflictFlags": ["NSP"]
+  },
+  {
+    "id": "SVANidhi",
+    "name": "PM Street Vendor AtmaNirbhar Nidhi",
+    "ministry": "Housing & Urban Affairs",
+    "cohort": "SMB",
+    "eligibilityCriteria": {
+      "minAge": 18,
+      "maxAge": 60,
+      "maxIncome": 200000,
+      "requiredRegistrations": ["street_vendor_certificate"]
+    },
+    "documentChecklist": [
+      "Aadhaar",
+      "Certificate of Vending or LoR",
+      "Bank Passbook",
+      "Vendor Photo"
+    ],
+    "rubric": "Assess whether the applicant is a genuine street vendor by evaluating the Certificate of Vending or Letter of Recommendation from the local Town Vending Committee. For vendors without formal certification a credible LoR from a municipal authority is sufficient proof. Evaluate business continuity and repayment capacity for borderline income cases.",
+    "conflictFlags": []
+  },
+  {
+    "id": "PMEGP",
+    "name": "Prime Minister Employment Generation Programme",
+    "ministry": "MSME",
+    "cohort": "SMB",
+    "eligibilityCriteria": {
+      "minAge": 18,
+      "maxIncome": 500000,
+      "newEnterpriseOnly": true,
+      "requiredRegistrations": []
+    },
+    "documentChecklist": [
+      "Aadhaar",
+      "PAN",
+      "Project Report",
+      "Education Certificate",
+      "Bank Passbook",
+      "Caste Certificate"
+    ],
+    "rubric": "Evaluate the project report for technical and financial viability focusing on market demand and employment generation potential. For projects exceeding ₹10 lakh verify that the applicant has passed at least 8th grade as per educational eligibility norms. Assess whether the enterprise is genuinely new and not a reconstitution of an existing business.",
+    "conflictFlags": []
+  }
+]

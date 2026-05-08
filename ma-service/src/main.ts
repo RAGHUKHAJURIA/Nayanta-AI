@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import { initializeCollections } from '@/db/firestoreInit';
+import { schemeLoader } from '@/db/schemeLoader';
 import apiRouter from '@/routes';
 
 const app = express();
@@ -29,12 +31,32 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'Internal Server Error', message: err.message });
 });
 
-// ─── Startup ──────────────────────────────────────────────────────────────────
+// ─── Bootstrap ────────────────────────────────────────────────────────────────
 const PORT = Number(process.env.PORT) || 3001;
 
-app.listen(PORT, () => {
-  console.log(`[ma-service] 🚀  Listening on http://localhost:${PORT}`);
-  console.log(`[ma-service] Health: http://localhost:${PORT}/api/health`);
-});
+async function bootstrap(): Promise<void> {
+  // Initialise Firestore collections (graceful degradation on failure)
+  try {
+    await initializeCollections();
+    console.log('[MA] Firestore collections initialized');
+  } catch (err) {
+    console.error('[MA] Firestore initialization failed — running in degraded mode:', err);
+  }
+
+  // Pre-warm the scheme cache (graceful degradation on failure)
+  try {
+    const schemes = await schemeLoader.loadAll();
+    console.log(`[MA] Schemes loaded: ${schemes.length}`);
+  } catch (err) {
+    console.error('[MA] Scheme loading failed — running in degraded mode:', err);
+  }
+
+  app.listen(PORT, () => {
+    console.log(`[ma-service] 🚀  Listening on http://localhost:${PORT}`);
+    console.log(`[ma-service] Health: http://localhost:${PORT}/api/health`);
+  });
+}
+
+bootstrap();
 
 export default app;
