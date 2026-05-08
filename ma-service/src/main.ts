@@ -7,6 +7,8 @@ import { ragPipeline } from '@/rag/index';
 import { queueManager } from '@/queues/QueueManager';
 import { checkRedisHealth } from '@/queues/redis.config';
 import apiRouter from '@/routes';
+// Instantiates all 5 BullMQ workers on startup
+import '@/agents/index';
 
 const app = express();
 
@@ -64,6 +66,7 @@ async function bootstrap(): Promise<void> {
   try {
     await queueManager.initialize();
     console.log('[MA] Queue system ready — 8 queues online');
+    console.log('[MA] 5 workers online (Profile, Eligibility, Status, Notification, Grievance)');
   } catch (err) {
     console.error('[MA] Queue system initialization failed — running in degraded mode:', err);
   }

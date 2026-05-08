@@ -39,7 +39,7 @@ export abstract class BaseWorker<T> {
       console.warn(`[${queueName}] Job ${jobId} stalled`);
     });
 
-    this.worker.on('progress', (job: Job<T>, progress: number | object) => {
+    this.worker.on('progress', (job: Job<T>, progress: unknown) => {
       console.log(`[${queueName}] Job ${job.id} progress: ${progress}%`);
     });
   }
