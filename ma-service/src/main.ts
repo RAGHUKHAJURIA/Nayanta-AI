@@ -3,6 +3,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { initializeCollections } from '@/db/firestoreInit';
 import { schemeLoader } from '@/db/schemeLoader';
+import { ragPipeline } from '@/rag/index';
 import apiRouter from '@/routes';
 
 const app = express();
@@ -49,6 +50,14 @@ async function bootstrap(): Promise<void> {
     console.log(`[MA] Schemes loaded: ${schemes.length}`);
   } catch (err) {
     console.error('[MA] Scheme loading failed — running in degraded mode:', err);
+  }
+
+  // Initialize RAG pipeline (graceful degradation on failure)
+  try {
+    await ragPipeline.initialize();
+    console.log('[MA] RAG pipeline initialized — 4 collections ready');
+  } catch (err) {
+    console.error('[MA] RAG pipeline initialization failed — running in degraded mode:', err);
   }
 
   app.listen(PORT, () => {
